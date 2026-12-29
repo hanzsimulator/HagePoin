@@ -1,0 +1,77 @@
+.headerActions .loginPill{box-shadow:none}
+.headerActions #signup{padding:0 19px}
+.headerActions #account.logged{padding-inline:20px}
+.modeBar .modeTools{gap:19px}
+.modeBar .modeTools .plain{color:#434d5c}
+.modeBar .modeTools .plain:hover{color:var(--deep)}
+.accessLine{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:14px}
+.accessLine #accessNote{margin-top:0}
+.accessLine:has(#accessNote:empty):has(#trial[hidden]){display:none}
+#accessNote button{color:#606879}
+#trial{color:#b63c04;min-height:24px}
+#accessNote:not(:empty)+#trial:before{content:"";height:16px;border-left:1px solid #dfdfdf;padding-left:5px}
+.teams .heading{flex-wrap:wrap}
+#teamMembers{display:grid;gap:14px}
+#teamMembers label,#accountBody .payQr{display:grid;gap:6px}
+#teamMembers textarea{height:96px}
+#teamMembers small,#accountBody small{font-size:.875rem;color:#586375;line-height:1.5}
+#accountBody .passwordField{position:relative}
+.passwordField input{padding-right:72px}
+.passwordField button{height:100%;position:absolute;right:0;top:0;color:var(--deep);padding-inline:14px;font-size:.875rem}
+#accountBody .wallet,.trialHead{border-radius:13px;padding:16px 18px;background:#fff4ea;border:1px solid #ffddc2;align-items:center;gap:12px}
+#accountBody .wallet strong{display:block;font-size:1.65rem;letter-spacing:-.05em}
+#accountBody .wallet .primary,#accountBody .wallet .outline,.profileHead .outline,#checkAccess{min-height:40px;padding-inline:13px;font-size:.9rem}
+#accountBody .denoms{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.denoms .outline{font-size:.85rem;padding:0;min-height:39px}
+.denoms [aria-pressed=true]{border-color:var(--accent);background:#fff6ec;color:#ae3700}
+.payQr{text-align:center;padding:15px 10px;border:1px solid var(--line);border-radius:12px}
+.payQr .outline{width:fit-content;margin:auto}
+#accountBody .payQr .qr{margin:4px auto;max-height:235px}
+#accountBody #payAmount{margin:0}
+.trialHead{display:flex;align-items:flex-start}
+.trialHead svg{color:var(--deep);width:25px;height:25px}
+#accountDialog .trialHead p{margin:5px 0 0;font-size:.9rem}
+#accountDialog.monitor{width:min(94vw,725px)}
+#monitorScores{margin-top:17px}
+#accountDialog summary{cursor:pointer;font-weight:700}
+.coupon,#trialCode{font-family:monospace;font-size:1rem}
+#adminArea .listItem{grid-template-columns:minmax(0,1.15fr) minmax(170px,1fr) minmax(auto,46%)}
+#adminArea .pilltabs{width:100%}
+#adminArea .pilltabs button{white-space:nowrap}
+#adminArea .listItem .accountButtons{gap:8px}
+#adminArea .listItem .accountButtons .outline{padding-inline:11px}
+#adminArea .listItem .accountButtons .outline:first-child{color:#b53900}
+#adminArea .codeTools{border-bottom:1px solid var(--line);padding-bottom:12px}
+#accountDialog input[type=file]{padding:8px 10px}
+#accountBody .accountNote{display:block;margin-top:12px;color:#666f7e}
+#adminArea .empty{display:flex;align-items:center;justify-content:center;max-width:none}
+@media(max-width:940px){
+ #adminArea .listItem{grid-template-columns:1fr 1fr}
+ #adminArea .listItem .accountButtons{grid-column:1/-1;justify-content:flex-start}
+ .navbar nav{gap:13px}
+}
+@media(max-width:650px){
+ .modeBar #modeHint{display:none}
+ .modeBar .modeTools{gap:10px}
+ .modeBar .modeTools button{font-size:.84rem;gap:5px;padding-inline:6px}
+ .modeBar .modeTools .plain{padding:0}
+ #adminArea .listItem{grid-template-columns:1fr}
+ .teams .heading .tools{gap:9px}
+ .teams .heading .tools button{font-size:.84rem}
+ .headerActions #signup{padding:0 12px}
+ .accessLine{gap:9px}
+ .headerActions #account,.headerActions #signup{font-size:.875rem}
+ .accessLine #trial,.accessLine #accessNote{font-size:.815rem}
+}
+@media(max-width:455px){
+ .modeBar strong{display:none}
+ .modeBar>div:first-child{display:none}
+ .modeBar .modeTools{width:100%;justify-content:space-between}
+ .modeBar .modeTools button{font-size:.875rem}
+ .modeBar .modeTools .outline{padding-inline:11px}
+ #accountBody .denoms{grid-template-columns:repeat(2,1fr)}
+ #accountBody .wallet{padding:12px 10px}
+ #accountBody .wallet strong{font-size:1.34rem}
+ .teams .heading:has(#members:not([hidden])) .tools svg{display:none}
+}
+@media(max-width:365px){.headerActions #account svg{display:none}.navbar .brand{font-size:1.5rem}.accessLine{gap:4px}.accessLine #trial:before{display:none}}

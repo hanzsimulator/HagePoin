@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="id">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="referrer" content="no-referrer">
+ <meta name="robots" content="noindex,nofollow">
+ <meta name="theme-color" content="#171d27">
+ <title>Live Poin | HagePoin</title>
+ <link rel="icon" href="mark.svg">
+ <link rel="stylesheet" href="style.css">
+ <link rel="stylesheet" href="live.css">
+ <script type="module" src="watch.mjs"></script>
+</head>
+<body class="spectator">
+<header><div class="wrap topViewer"><a class="brand" href="./"><img alt="" src="mark.svg">HagePoin</a><span class="air" id="watchStatus">Menghubungkan</span></div></header>
+<main class="wrap">
+ <div class="hero">
+  <div class="eyebrow"><b></b>FREE FIRE <span></span> LIVE POIN</div>
+  <h1 id="cupName">Klasemen <em>Live</em></h1>
+  <p id="watchMatch">Menunggu hasil dari operator.</p>
+ </div>
+ <section class="panel">
+  <div class="heading"><h2>Klasemen Tim</h2><button class="outline" id="reloadBoard">Perbarui</button></div>
+  <div id="viewerRush" class="rushInfo" hidden></div>
+  <div id="viewerError" class="error" role="alert" hidden></div>
+  <div id="viewerScores"></div>
+  <p class="muted" id="viewerTime" aria-live="polite">Pembaruan otomatis setiap 5 detik.</p>
+ </section>
+</main>
+<footer class="wrap"><span>Created by <strong>Hanggar</strong></span></footer>
+</body></html>

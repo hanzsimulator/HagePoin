@@ -1,0 +1,131 @@
+.brand{font-family:Barlow,Arial,sans-serif;letter-spacing:-.02em;font-size:2.12rem}
+.brand img{width:41px}
+.navbar nav{gap:clamp(12px,1.7vw,28px)}
+.navbar nav a{gap:7px}
+.navbar nav a[href="#live"] svg{color:var(--accent)}
+.modeBar,.liveActions,.topViewer,.rushSwitch,.air,.stepper,#liveBanner .outline,.liveActions a{display:flex;align-items:center}
+.modeBar{gap:10px;justify-content:space-between;margin:-5px 1px 19px;min-height:42px}
+.modeBar>div{display:flex;align-items:center;gap:12px;min-width:0}
+.modeBar strong{letter-spacing:-.02em;font-size:.96rem}
+#modeHint{font-size:.875rem;color:#596373;border-left:1px solid #c9cfd8;padding-left:12px}
+.modeBar .outline{border:1px solid #ffd0b8;min-height:39px;background:#fff7f1;color:#b33b00;font-size:.89rem;gap:7px;padding:0 13px;white-space:nowrap}
+.modeBar .outline:hover{background:#ffeddf}
+.rushOn strong{color:#b53900}
+#rushDialog .rushSwitch{padding:14px;background:#fff2e8;border:1px solid #ffd9c2;border-radius:10px;gap:10px;cursor:pointer;font-weight:600;font-size:.95rem}
+.rushSwitch input{margin:0;width:20px;height:20px;accent-color:var(--accent)}
+.rushFields{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0}
+.rushFields label{display:grid;gap:7px;font-weight:600;color:#414855;font-size:.9rem}
+.rushFields input{font-size:1rem;font-weight:400}
+.rushFields input:disabled{color:#727a89;background:#f6f7fa}
+.rushInfo{display:grid;gap:5px;background:#fff3e7;border:1px solid #ffd8b6;color:#773208;padding:15px 17px;border-radius:12px;line-height:1.5;margin-top:16px;overflow-wrap:anywhere}
+.rushInfo span{font-size:.92rem}
+#rushSummary+.continueBar[hidden]+#incomplete[hidden]+#board{margin-top:16px}
+.readyTag,.championTag{display:inline-flex;align-items:center;background:#e5f7ed;color:#136748;font-size:.77rem;font-weight:600;line-height:1.4;letter-spacing:0;border-radius:6px;padding:3px 7px;margin:5px 0 0;width:fit-content;max-width:100%}
+.championTag{background:#ffdfae;color:#793504}
+.liveLayout{display:grid;grid-template-columns:1fr 1.03fr;gap:20px;align-items:start}
+.shareCard{margin-bottom:20px}
+#live .heading,.spectator .heading{flex-wrap:wrap;gap:8px}
+#live .muted,.spectator .muted{margin:14px 0;font-size:.91rem}
+#live .muted:last-child,.spectator .muted:last-child{margin-bottom:0}
+#liveBanner{margin:0 0 16px;line-height:1.5}
+#liveBanner .outline{white-space:nowrap;min-height:38px;justify-content:center}
+main:has(#live:not([hidden])) #liveBanner{display:none}
+.air{gap:7px;background:#f0f3f8;color:#45505f;border-radius:30px;padding:6px 12px;font-size:.82rem;font-weight:600;line-height:1.4}
+.air:before{content:"";width:8px;height:8px;border-radius:50%;background:#8c95a2}
+.air.online{background:#e4f8ed;color:#146540}
+.air.online:before{background:#16965b;box-shadow:0 0 0 3px #caedd9}
+.liveActions{flex-wrap:wrap;gap:12px}
+.liveActions input{flex:1;min-width:160px;width:auto;font-size:.9rem;color:#475167;background:#fafbfe}
+.liveActions a{justify-content:center;font-weight:600;font-size:.9375rem}
+.liveActions .plain{padding:0 6px}
+#liveActions:not(:empty){margin-top:18px;justify-content:space-between}
+#liveActions>:only-child{width:100%}
+#operatorRows{font-size:.9rem}
+.operatorLine{display:grid;align-items:center;gap:11px;grid-template-columns:minmax(0,1fr) 136px 80px 45px;min-height:70px;border-bottom:1px solid #e7ebf1}
+.operatorLine strong{line-height:1.4;overflow-wrap:anywhere}
+.opHead{min-height:38px;font-size:.86rem;color:#586577;font-weight:600}
+.opHead span:not(:first-child),.opPoints{text-align:center}
+.opPoints{color:#c33c00;font-size:1.05rem}
+.operatorLine select{height:42px;padding:0 24px 0 11px;background-position:right 6px center;font-size:.95rem}
+.stepper{border-radius:10px;border:1px solid #dce0e6;overflow:hidden;justify-content:space-between}
+.stepper input{border:none;border-radius:0;height:40px;width:44px;padding:0 1px;text-align:center;font-weight:600;font-size:1rem;appearance:textfield;-moz-appearance:textfield}
+.stepper input::-webkit-inner-spin-button,.stepper input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.stepper input:focus{box-shadow:inset 0 0 0 2px #f96921}
+.step{flex:1;font-size:1.35rem;height:42px;background:#f5f7fa;color:#48505e}
+.step:last-child{color:#b74000;background:#fff0e5}
+.step:hover:not(:disabled){background:#ffe1cf}
+.step:focus-visible{outline-offset:-3px}
+.scoreGrid{margin:17px 0 8px;font-variant-numeric:tabular-nums;border:1px solid #e3e7ed;border-radius:13px;overflow:hidden}
+.scoreLine{display:grid;grid-template-columns:34px minmax(0,1fr) 64px 50px 44px 63px;align-items:center;min-height:60px;border-bottom:1px solid #edf0f3;font-size:.96rem;line-height:1.35;text-align:center;gap:2px;padding:8px}
+.scoreLine:last-child{border-bottom:0}
+.scoreLine .col0{font-weight:600;color:#566271}
+.scoreLine .col1,.scoreName{text-align:left;padding-left:6px;overflow-wrap:anywhere}
+.scoreName{display:grid;justify-items:start;font-weight:600}
+.scoreLine .col5{font-size:1.18rem;letter-spacing:-.02em;font-weight:700;color:#c84300}
+.scoreLine.caption{background:#f5f7fa;color:#526071;min-height:42px;font-size:.85rem;font-weight:600}
+.scoreLine.caption span{font:inherit;color:inherit}
+.scoreLine.leading{background:#fff6ec}
+.scoreLine.leading .col0{color:var(--deep)}
+.spectator .wrap{max-width:1020px}
+.topViewer{min-height:76px;justify-content:space-between}
+.spectator #cupName{overflow-wrap:anywhere;max-width:62%;font-size:clamp(2rem,4.4vw,3.6rem)}
+.spectator .scoreLine{grid-template-columns:7% minmax(0,1fr) 14% 12% 12% 14%;font-size:1.14rem;min-height:66px}
+.spectator .scoreLine.caption{font-size:.9rem;min-height:42px}
+.spectator .scoreLine:not(.caption) .col5{font-size:1.48rem}
+@media(min-width:821px) and (max-width:1160px){
+ .navbar{grid-template-columns:auto 1fr auto}
+ .navbar nav{gap:12px;justify-content:center}
+ .navbar .headerActions #openRules{font-size:0;gap:0;width:40px;min-width:40px;padding-inline:0}
+ .navbar .brand{font-size:1.85rem}
+}
+@media(min-width:821px) and (max-width:950px){
+ .navbar nav{gap:12px}
+ .navbar nav a{font-size:.875rem}
+ .navbar nav svg{display:none}
+}
+@media(max-width:1040px){
+ .liveLayout{grid-template-columns:1fr;gap:16px}
+}
+@media(max-width:820px){
+ .modeBar{margin:-1px 0 15px}
+ .navbar nav{gap:0;justify-content:space-between}
+ .modeBar>div{flex-direction:column;gap:4px;align-items:flex-start}
+ #modeHint{padding:0;border:0;font-size:.8rem}
+ .brand{font-size:1.92rem}
+ .brand img{width:37px}
+ .topViewer{min-height:64px}
+ .shareCard{margin-bottom:16px}
+ .liveActions input{flex-basis:100%}
+ .spectator #cupName{max-width:65%}
+}
+@media(max-width:540px){
+ .navbar nav a{font-size:.84rem;gap:4px;padding:0 1px}
+ .navbar nav a svg{display:none}
+ .navbar nav a[href="#live"]:before{content:"";border-radius:100%;height:6px;width:6px;background:var(--accent)}
+ .modeBar .outline{font-size:.825rem;padding:0 9px;gap:5px}
+ .modeBar strong{font-size:.89rem}
+ #modeHint{font-size:.765rem}
+ .liveActions{gap:9px}
+ .liveActions :is(.outline,.primary,.plain),.spectator .outline{min-height:41px;font-size:.84rem;padding:0 10px}
+ .liveActions .plain{padding:0}
+ #live .heading h2{font-size:1.02rem;gap:6px}
+ .operatorLine{gap:6px;grid-template-columns:minmax(0,1fr) 106px 58px 36px;font-size:.835rem}
+ .operatorLine select{font-size:.87rem;padding:0 13px 0 5px;background-size:14px;background-position:right 2px center}
+ .stepper input{width:30px}
+ .opHead{font-size:.8rem}
+ .opPoints{font-size:.93rem}
+ .scoreLine,.spectator .scoreLine{grid-template-columns:21px minmax(0,1fr) 47px 33px 32px 43px;padding:8px 4px;min-height:54px;font-size:.86rem;gap:0}
+ .scoreLine:not(.caption) .col5,.spectator .scoreLine:not(.caption) .col5{font-size:1rem}
+ .scoreLine.caption,.spectator .scoreLine.caption{font-size:.765rem}
+ .scoreLine .col1,.scoreName{padding-left:4px}
+ .readyTag,.championTag{font-size:.75rem;padding:3px 4px}
+ .air{padding:5px 8px;font-size:.76rem}
+ .spectator #cupName{font-size:1.75rem;max-width:65%}
+}
+@media(max-width:370px){
+ .navbar nav a{font-size:.78rem}
+ .modeBar .outline svg{display:none}
+ .operatorLine{grid-template-columns:minmax(0,1fr) 96px 54px 32px;gap:4px}
+ #live .heading h2{font-size:1rem}
+ .liveActions{gap:5px}
+}

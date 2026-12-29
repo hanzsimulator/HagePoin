@@ -1,0 +1,127 @@
+.headerActions,.loginPill,.userTag,.rowBetween,.accountButtons,.codes{display:flex;align-items:center;gap:10px}
+.headerActions{justify-self:end;gap:12px}
+.headerActions>button{min-height:40px;font-size:.875rem;padding:0 14px}
+.headerActions .loginPill{padding:0 15px}
+.headerActions .loginPill.logged{box-shadow:none;color:#242a36;background:#fff7f2;border-color:#ffd5bf}
+.headerActions .loginPill svg{width:18px}
+.navbar{grid-template-columns:1fr auto 1fr}
+#projects{background:white;border:1px solid var(--line);border-radius:14px;padding:13px 18px;margin-bottom:18px;flex-wrap:wrap}
+#projects select{max-width:min(60vw,340px);height:39px}
+#projects .userTag{font-size:.875rem;color:#435063;line-height:1.45}
+#projects .userTag:empty{display:none}
+#projects .newCup{color:var(--deep)}
+#projects .icon{color:var(--deep)}
+.rowBetween{justify-content:space-between;flex-wrap:wrap}
+.accountButtons{justify-content:flex-end;flex-wrap:wrap}
+#scan.gated{background:#f6530c;color:white}
+#scan.gated:hover{background:#dd4400}
+#accessNote{display:flex;align-items:center;justify-content:center;margin-top:14px;gap:6px;font-size:.875rem;color:#646d7a;line-height:1.5;text-align:center}
+#accessNote button{min-height:24px;color:#b63c04;font-size:inherit;gap:5px;flex-wrap:wrap}
+#accessNote svg{width:16px}
+#accountDialog{padding:25px 26px;width:min(94vw,500px)}
+#accountDialog p{margin:14px 0}
+#accountDialog h2{margin-right:8px}
+#accountDialog .heading{margin-bottom:18px}
+#accountDialog .plain{color:var(--deep);margin:auto;display:flex;min-height:39px}
+#accountDialog .stack{display:grid;gap:12px}
+#accountDialog input,#accountDialog textarea,#adminArea input,#adminArea select,#adminArea textarea{font-size:1rem;font-weight:400}
+#accountDialog label,#adminArea label{display:grid;gap:7px;font-size:.875rem;font-weight:600;line-height:1.4;min-width:0}
+#accountDialog input[type=checkbox]{width:19px;height:19px;accent-color:var(--accent)}
+#accountDialog .check{display:flex;align-items:flex-start;gap:9px;line-height:1.4;font-weight:400}
+#accountDialog .muted{font-size:.875rem;line-height:1.5}
+#accountDialog .infoBox{background:#f7f8fa;color:#3b4556;padding:14px 16px;font-size:.9375rem;line-height:1.6;border-radius:11px;overflow-wrap:anywhere;margin:12px 0}
+#accountDialog .primary.full{margin-top:8px}
+#accountDialog .pilltabs,.pilltabs{display:flex;align-items:center;gap:4px;flex-wrap:wrap;background:#f2f4f7;padding:4px;border-radius:10px}
+.pilltabs button{flex:1;min-height:39px;font-size:.875rem;color:#606b79;padding:6px 15px;border-radius:8px}
+.pilltabs button[aria-pressed=true]{color:#bc3a00;background:white;box-shadow:0 1px 5px #18243710}
+.userTag{overflow-wrap:anywhere;max-width:100%}
+.userTag>div{display:grid;gap:4px;min-width:0}
+.userTag small{color:var(--muted);font-weight:400;font-size:.875rem}
+.avatar{width:42px;height:42px;background:#fff1e6;color:#d04404;display:inline-grid;place-items:center;border-radius:50%;flex:none;font-weight:700}
+.priceBox{background:linear-gradient(118deg,#fff7ee,#ffedda);border-radius:14px;margin:14px 0;padding:19px;border:1px solid #ffd4b4;line-height:1.4}
+.priceBox b{font:700 2rem/1.3 Oswald,Impact,sans-serif;letter-spacing:-.03em}
+.priceBox p{font-size:.875rem;line-height:1.55;color:#694f40}
+.priceBox .rowBetween{gap:6px}
+.statTag,.statusChip{border-radius:6px;font-size:.8125rem;line-height:1.5;color:#6c4211;background:#ffebca;padding:5px 9px;display:inline-flex;align-items:center;gap:7px;font-weight:600;max-width:100%;white-space:normal}
+.statTag.on,.statusChip.on{background:#e3f8ef;color:#136849}
+.statusChip.off{background:#f4f5f8;color:#4f5d72}
+.statusChip.block{background:#ffedea;color:#a13221}
+#accountDialog .accountMenu{display:grid;margin-top:15px}
+.accountMenu button{justify-content:flex-start;text-align:left;font-weight:600;color:#303c4e;min-height:50px;border-bottom:1px solid #eee}
+.accountMenu button:hover{color:var(--deep)}
+.accountMenu button:last-child{border-bottom:0}
+.accountMenu svg{width:19px;color:#646c7b}
+#accountBody{overflow-wrap:anywhere}
+#accountBody form{display:grid;gap:13px;margin-top:18px}
+#accountBody .qr,#adminArea .qr{display:block;max-width:min(100%,295px);max-height:340px;object-fit:contain;margin:15px auto;border-radius:9px;background:#fff}
+#accountBody .bill{padding:15px;border:1px solid var(--line);border-radius:12px;margin-top:10px;line-height:1.55}
+#accountBody .bill small{font-size:.85rem;color:var(--muted)}
+#accountDialog .notice{border:1px solid #ffdcbd;background:#fff7ef;color:#7a380d;border-radius:10px;margin:14px 0;padding:12px;line-height:1.55;font-size:.9rem}
+#adminArea .pilltabs{margin-bottom:18px;width:fit-content}
+#adminArea .heading{flex-wrap:wrap;margin-bottom:20px}
+#adminArea .rowBetween{margin:12px 0}
+#adminArea .searchbox{max-width:310px}
+#adminArea .adminBody{overflow-wrap:anywhere}
+#adminArea form{display:grid;gap:16px;max-width:640px}
+#adminArea input[type=file]{padding:8px 10px}
+#adminArea .listItem{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(150px,1fr) auto;gap:16px;align-items:center;padding:17px 1px;border-bottom:1px solid #e7eaee}
+#adminArea .listItem:last-child{border-bottom:none}
+#adminArea .listItem small{display:block;color:var(--muted);font-size:.86rem;margin-top:5px;line-height:1.45}
+#adminArea .listItem button{font-size:.875rem;min-height:40px;padding:0 13px}
+#adminArea p{max-width:750px;line-height:1.55;color:#555e6f;margin:10px 0}
+#adminArea h3{font-size:1.125rem;letter-spacing:-.025em;margin-top:24px}
+#adminArea .empty{min-height:150px;line-height:1.6}
+#adminArea .summaryCards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}
+#adminArea .summaryCards>div{display:grid;gap:6px;background:#f6f7fa;padding:15px 18px;border-radius:11px}
+#adminArea .summaryCards>div:first-child{background:#fff4ea}
+#adminArea .summaryCards strong{font-size:1.5rem}
+#adminArea .summaryCards span{font-size:.875rem;color:#4c5665}
+#adminArea .tools{flex-wrap:wrap}
+#accountDialog a.primary,#accountDialog a.outline{display:flex;align-items:center;justify-content:center;font-weight:600}
+#accountError{margin-top:12px}
+#syncProblem{margin-bottom:15px}
+#syncProblem button{min-height:35px}
+#accessNote:empty{display:none}
+@media(min-width:821px) and (max-width:1070px){
+ .navbar{grid-template-columns:auto 1fr auto}
+ nav{justify-content:center;gap:16px}
+ .headerActions{gap:8px}
+ .headerActions>button{padding:0 10px}
+ .headerActions #openRules{font-size:0;gap:0;min-width:40px}
+ .headerActions #openRules svg{width:20px}
+}
+@media(max-width:820px){
+ .navbar{grid-template-columns:1fr auto}
+ .headerActions{gap:9px}
+ .headerActions>button{min-height:36px;padding-inline:10px;gap:6px}
+ #adminArea .listItem{grid-template-columns:1fr;gap:9px}
+ #adminArea .accountButtons{justify-content:flex-start}
+ #adminArea .searchbox{max-width:100%}
+ #projects{gap:10px;padding:13px}
+ #projects .accountButtons{gap:6px}
+ #projects .rowBetween{width:100%;flex-wrap:nowrap;justify-content:flex-start}
+ #projects .rowBetween select{flex:1;max-width:100%;min-width:0}
+ #projects .userTag{font-size:.8125rem}
+}
+@media(max-width:560px){
+ .headerActions #openRules{font-size:0;min-width:37px;gap:0;padding-inline:8px}
+ .headerActions #openRules svg{width:18px}
+ .headerActions .loginPill{padding:0 11px}
+ #accountDialog{padding:19px}
+ #accountDialog .heading{margin-bottom:12px}
+ #adminArea .pilltabs button{padding-inline:7px}
+ #adminArea .summaryCards>div{padding:10px}
+ #adminArea .summaryCards span{font-size:.8125rem}
+ #adminArea .summaryCards{gap:6px}
+ #adminArea .outline,#adminArea .primary{font-size:.875rem;padding-inline:10px}
+ .priceBox{padding:16px}
+ #accessNote{flex-wrap:wrap;font-size:.8125rem}
+ #projects .newCup{font-size:.875rem}
+}
+@media(max-width:370px){
+ .headerActions .loginPill svg{display:none}
+ .headerActions{gap:6px}
+ .headerActions .loginPill{padding-inline:9px}
+ .headerActions #openRules{min-width:34px}
+ .priceBox b{font-size:1.7rem}
+}
