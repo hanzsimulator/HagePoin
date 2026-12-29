@@ -129,3 +129,20 @@ main:has(#live:not([hidden])) #liveBanner{display:none}
  #live .heading h2{font-size:1rem}
  .liveActions{gap:5px}
 }
+.liveActions[hidden],.allPublic[hidden],.liveActions input[hidden]{display:none}
+.listToggle{display:flex;gap:10px;align-items:center;flex:1 1 280px;font-size:.92rem;color:#454f5d;cursor:pointer}
+.listToggle input{flex:none;width:19px;min-width:19px;height:19px;margin:0;accent-color:var(--accent)}
+.liveActions .waLink{background:#effbf5;color:#11643d;border-color:#a8dbbf}
+.liveActions .waLink:hover{background:#e1f7ec}
+.shareShortcut,.allPublic{display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+.shareShortcut{font-size:.9rem}
+#watchShare{margin-top:22px}
+.allPublic{margin-top:16px;color:#ab3e0a}
+.emptyBoards{display:grid;gap:8px;background:#f7f8fb;padding:28px 20px;border-radius:12px;color:#596373;margin-top:18px;line-height:1.5;text-align:center;font-size:.925rem}
+.emptyBoards strong{color:#202837;font-size:1.06rem}
+.publicCup{display:grid;grid-template-columns:1fr auto;gap:5px 12px;padding:18px 10px;border-bottom:1px solid #e5e9ef;color:#17202b;align-items:center}
+.publicCup strong{overflow-wrap:anywhere}
+.publicCup:hover{background:#fff7f2}
+.publicCup span{color:#596373;font-size:.89rem}
+.publicCup span:last-child{grid-column:2;grid-row:1/3;font-weight:700;color:#b13e03}
+@media(max-width:540px){#shareButtons .listToggle{flex-basis:100%}#shareButtons input[type=checkbox]{flex:0 0 19px}#shareButtons input:not([type=checkbox]){min-width:0}#shareButtons .outline,#shareButtons .primary{flex:1 0 auto}.spectator .heading{gap:12px}}

@@ -1,6 +1,6 @@
 // Public GitHub Pages build. Account data and payments stay on the account site.
 const $=id=>document.getElementById(id);
-const site='https://ffschool-hanggar.sapphireflag16.chatgpt.site/';
+const site='https://hagepoin.sapphireflag16.chatgpt.site/';
 export function accounts(ui){
  const go=hash=>{
   const open=()=>location.assign(site+'#'+hash);

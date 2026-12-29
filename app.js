@@ -1,6 +1,7 @@
+import {guestBroadcast,watchURL,whatsappLink} from './guest-live.mjs';
 import {rulesFor,competition,rushText,liveBoard} from './competition.mjs';
 import {displayScores} from './liveboard.mjs';
-import {accounts} from './akun.mjs';
+import {accounts} from './akun.mjs?v=hp7';
 import {readTournament,reviseRound,backup} from './tournament.mjs';
 import {nextMatch,matchPlan,savedForMatch,pendingScan,commitMatch} from './matches.mjs';
 import {norm,valid,points,rosterIssues,leaderboard,parseImport,toCSV,fillSlots,sortedDraft} from './score.mjs';
@@ -45,7 +46,7 @@ function persist(stop=false){
    storeBlocked=true;warn('storageAlert','Ada perubahan di tab lain. Tab ini berhenti menyimpan agar data tidak tertimpa. Unduh klasemen lalu muat ulang halaman.');
    throw Error();
   }
-  const s=JSON.stringify(state);localStorage.setItem(KEY,s);lastSaved=s;
+  const s=JSON.stringify(state);localStorage.setItem(KEY,s);lastSaved=s;guestLink.changed(state,stop);
   $('storageStatus').textContent='Data tersimpan otomatis di browser ini';
   warn('storageAlert');
  }catch{
@@ -54,6 +55,9 @@ function persist(stop=false){
  }
 }
 let cloud=null;
+const guestLink=guestBroadcast(KEY,message=>{
+ if(!cloud?.logged&&!baseData){warn('shareError',message);if(message&&$('live').hidden)toast(message);}
+},()=>{if(!cloud?.logged&&sharedCup==='guest'){shareToken=null;showShare();}});
 getState();
 let listMode=!state.teams.some(active),listIssue='';
 function showRosterMode(){
@@ -663,7 +667,7 @@ $('export').onclick=()=>{
 };
 $('reset').onclick=()=>{
  if(locked())return;
- ask('Reset turnamen?','Semua tim dan hasil match akan dihapus dari '+(baseData?'contoh ini.':cloud.logged?'turnamen yang sedang dipilih. Tautan live ikut dimatikan. Turnamen lain dan akses pindai tetap utuh.':'browser ini. Unduh klasemen lebih dulu jika diperlukan.'),'Reset turnamen',()=>{
+ ask('Reset turnamen?','Semua tim dan hasil match akan dihapus dari '+(baseData?'contoh ini.':cloud.logged?'turnamen yang sedang dipilih. Tautan live ikut dimatikan. Turnamen lain dan akses pindai tetap utuh.':'browser ini. Link live ikut dimatikan. Unduh klasemen lebih dulu jika diperlukan.'),'Reset turnamen',()=>{
   listMode=true;listIssue='';$('whatsapp').value='';$('formatHint').textContent='Nama tim // Nick perwakilan · Nomor kosong dilewati';state=newState();clearImages();persist(true);shareToken=null;renderAll();warn('scanError');location.hash='kalkulator';
  });
 };
@@ -774,58 +778,74 @@ function operator(){
   $('discard').textContent='Kembali ke live';
  },'primary'));
 }
+let shareListed=false;
+function external(label,href,style='outline'){
+ const a=el('a',style,label);a.href=href;a.target='_blank';a.rel='noopener noreferrer';return a;
+}
 function showShare(){
  if($('live').hidden)return;
  const actions=$('shareButtons'),hint=$('shareHint'),status=$('liveStatus');
- const enabled=shareToken&&cloud.logged&&!baseData&&sharedCup===cloud.cupId;
- status.textContent=enabled?'Live':'Privat';status.classList.toggle('online',!!enabled);actions.replaceChildren();
- if(cloud.assigned&&!baseData){status.textContent='Operator';hint.textContent='Kamu bertugas sebagai operator. Tautan penonton dikelola oleh pemilik turnamen.';return;}
+ const enabled=!!shareToken&&!baseData&&sharedCup===(cloud.logged?cloud.cupId:'guest');
+ status.textContent=enabled?'Publik':'Privat';status.classList.toggle('online',enabled);actions.replaceChildren();
  if(baseData){hint.textContent='Mode contoh hanya bisa dilihat di perangkat ini.';return;}
- if(!cloud.logged){
-  hint.textContent='Kamu bisa mencatat poin di perangkat ini. Masuk sebelum memulai untuk membagikan turnamen akun ke penonton.';
-  actions.append(btn('Masuk','user',()=>{if(locked()){toast('Selesaikan draf terlebih dahulu.');return;}cloud.login();},'outline'));return;
- }
  if(!enabled){
-  hint.textContent='Hanya kamu yang melihat skor. Aktifkan tautan untuk menampilkan nama turnamen, tim, dan poin tanpa login.';
-  actions.append(btn('Aktifkan tautan','radio',()=>{
-   if(!usedTeams().length||rosterIssues(state.teams).length||listIssue)return warn('shareError','Lengkapi daftar tim dulu di Kalkulator.');
-   ask('Bagikan klasemen live?','Siapa pun yang memiliki tautan bisa melihat nama turnamen, nama tim, dan skor. Kamu bisa menghentikan tautan kapan saja.','Aktifkan',()=>shareUpdate('start'));
-  },'primary'));return;
+  if(cloud.assigned){
+   hint.textContent='Pemilik turnamen bisa mengaktifkan link publik. Setelah aktif, kamu bisa menyalinnya di sini.';
+   actions.append(btn('Periksa link','reset',()=>shareUpdate(),'outline'));return;
+  }
+  hint.textContent='Bagikan klasemen lewat GitHub Pages. Penonton bisa melihat nama tim dan poin tanpa login.';
+  const name=el('input'),listed=el('input');listed.type='checkbox';
+  if(!cloud.logged){
+   name.placeholder='Nama turnamen (opsional)';name.maxLength=60;name.setAttribute('aria-label','Nama turnamen publik');
+   actions.append(name);
+  }else{
+   const label=el('label','listToggle');label.append(listed,document.createTextNode('Tampilkan juga di daftar turnamen publik'));actions.append(label);
+  }
+  actions.append(btn('Buat link publik','radio',()=>{
+   if(!usedTeams().length||rosterIssues(state.teams).length||listIssue)return warn('shareError','Isi nama tim dan nick perwakilan di Kalkulator terlebih dahulu.');
+   const index=listed.checked;
+   ask('Bagikan Live Poin?',(index?'Turnamen akan muncul di daftar publik. ':'Siapa pun yang punya link bisa menonton. ')+
+    'Hanya nama turnamen, nama tim, dan skor yang ditampilkan. '+(!cloud.logged?'Kelola link dari browser ini. Link tamu berakhir setelah 7 hari tanpa perubahan skor atau tim.':'Kamu bisa mematikan link kapan saja.'),
+    'Aktifkan link',()=>shareUpdate(index?'publish':'start',name.value));
+  },'primary'),external('Lihat daftar publik',watchURL(),'plain'));
+  return;
  }
- hint.textContent='Penonton dapat melihat skor tanpa login. Halaman penonton diperbarui setiap 5 detik.';
- const url=new URL('live.html',location.href);url.hash=shareToken;
- const input=el('input');input.value=url.href;input.readOnly=true;input.setAttribute('aria-label','Tautan Live Poin');input.onclick=()=>input.select();
- const link=el('a','outline','Lihat tayangan');link.href=url.href;link.target='_blank';link.rel='noopener noreferrer';
- actions.append(input,btn('Salin tautan','',e=>copyResult(url.href,e.currentTarget),'primary'),link,
- btn('Matikan tautan','',()=>ask('Hentikan tayangan?','Tautan ini akan kedaluwarsa. Poin dan riwayat tetap tersimpan.','Matikan',()=>shareUpdate('stop')),'plain'));
+ hint.textContent='Penonton bisa melihat skor tanpa login. Skor diperbarui setiap 5 detik.'+
+  (!cloud.logged?' Kelola link di browser ini. Link berakhir setelah 7 hari tanpa perubahan.':shareListed?' Turnamen ini muncul di daftar publik.':'');
+ const url=watchURL(shareToken);
+ const input=el('input');input.value=url;input.readOnly=true;input.setAttribute('aria-label','Link publik Live Poin');input.onclick=()=>input.select();
+ actions.append(input,btn('Salin link','',e=>copyResult(url,e.currentTarget),'primary'),external('WhatsApp',whatsappLink(url),'outline waLink'),external('Buka tayangan',url));
+ if(!cloud.assigned)actions.append(btn('Matikan link','',()=>ask('Hentikan tayangan?','Link ini tidak bisa dipakai lagi. Poin dan riwayat tetap tersimpan.','Matikan',()=>shareUpdate('stop')),'plain'));
 }
-async function shareUpdate(command='status'){
+async function shareUpdate(command='status',title){
  const request=++shareRequest;
- if(!cloud?.logged||baseData||cloud?.assigned){showShare();return;}
- const id=cloud.cupId;
+ if(baseData){showShare();return;}
+ const guest=!cloud.logged,id=guest?'guest':cloud.cupId;
+ const current=()=>request===shareRequest&&!baseData&&id===(cloud.logged?cloud.cupId:'guest');
  if(sharedCup!==id){shareToken=null;sharedCup=id;}
  warn('shareError');
  if(!$('live').hidden){
   $('shareButtons').replaceChildren();
   $('liveStatus').classList.remove('online');$('liveStatus').textContent='Memeriksa';
-  $('shareHint').textContent='Memeriksa status tautan…';
+  $('shareHint').textContent='Memeriksa status link…';
  }
  try{
-  const {token,cup}=await cloud.share(command);
-  if(cup!==cloud.cupId||request!==shareRequest)return;
-  sharedCup=cup;shareToken=token;
+  if(guest&&command==='start'&&(storeBlocked||localStorage.getItem(KEY)!==lastSaved))throw Error('Muat ulang halaman sebelum membagikan klasemen.');
+  const data=guest?await guestLink.command(command,state,title):await cloud.share(command);
+  if(!current()||(!guest&&data.cup!==id))return;
+  shareToken=data.token;shareListed=!!data.listed;
   showShare();
-  if(command!=='status')toast(token?'Tautan penonton aktif.':'Tautan dinonaktifkan.');
+  if(command!=='status')toast(shareToken?'Link publik aktif.':'Link dinonaktifkan.');
  }catch(e){
-  if(request!==shareRequest||id!==cloud.cupId)return;
+  if(!current())return;
   $('liveStatus').textContent='Periksa ulang';
-  $('shareHint').textContent='Status belum bisa dipastikan.';
+  $('shareHint').textContent='Status link belum bisa dipastikan.';
   $('shareButtons').replaceChildren(btn('Periksa lagi','reset',()=>shareUpdate(),'outline'));
   warn('shareError',e.message);
  }
 }
 
-const pages={live:['Live','Poin','Catat kill dan posisi tim saat match berlangsung.'],adminArea:['Dashboard','Admin','Kelola peserta, kode trial, top up, dan turnamen.'],kalkulator:['Kalkulator','Poin','Hitung kill dan placement dari screenshot atau input manual.'],klasemen:['Klasemen','Tim','Lihat total poin dan peringkat tim di setiap match.'],riwayat:['Riwayat','Match','Periksa dan koreksi hasil pertandingan yang tersimpan.']};
+const pages={live:['Live','Poin','Catat kill dan posisi tim saat match berlangsung.'],adminArea:['Dashboard','Admin','Kelola peserta, kode trial, top up, dan turnamen.'],kalkulator:['HAGE','POIN','Hitung kill dan placement dari screenshot atau input manual.'],klasemen:['Klasemen','Tim','Lihat total poin dan peringkat tim di setiap match.'],riwayat:['Riwayat','Match','Periksa dan koreksi hasil pertandingan yang tersimpan.']};
 function navigate(keepScroll=false){
  const hash=location.hash.slice(1),tab=hash==='admin'&&cloud?.admin?'adminArea':['klasemen','riwayat','live'].includes(hash)?hash:'kalkulator';
  if(tab==='adminArea')cloud.dashboard();
@@ -855,6 +875,7 @@ cloud=accounts({
   listMode=!state.teams.some(active);renderAll();navigate(keepScroll);
  }
 });
+if(lastSaved&&!storeBlocked){try{guestLink.changed(state);}catch{toast('Link publik tidak terbaca. Periksa penyimpanan browser.');}}
 renderAll();navigate();cloud.init();
 $('drop').onclick=()=>cloud.billing();
 

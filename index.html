@@ -5,17 +5,17 @@
  <meta name="viewport" content="width=device-width,initial-scale=1">
  <meta name="author" content="Hanggar">
  <meta name="theme-color" content="#ff5812">
- <title>Kalkulator Poin Free Fire | HagePoin</title>
+ <title>HAGE POIN Free Fire | HagePoin</title>
  <meta name="description" content="Kelola turnamen Free Fire dengan HagePoin. Pindai screenshot, hitung kill dan placement, atur Champion Rush, dan bagikan klasemen live.">
  <link rel="icon" href="mark.svg">
  <link rel="preload" href="Oswald_700Bold.woff" as="font" type="font/woff" crossorigin>
  <link rel="stylesheet" href="style.css">
  <link rel="stylesheet" href="akun.css">
- <link rel="stylesheet" href="live.css">
+ <link rel="stylesheet" href="live.css?v=hp7">
  <link rel="stylesheet" href="portal.css">
  
  <script src="icons.js" defer></script>
- <script type="module" src="app.js"></script>
+ <script type="module" src="app.js?v=hp7"></script>
 </head>
 <body>
 <header><div class="wrap navbar">
@@ -35,7 +35,7 @@
  <div id="demoBar" class="callout" hidden><span><strong>Mode contoh</strong> · Data turnamenmu tetap terpisah.</span><button id="exitDemo" class="outline">Keluar contoh</button></div>
  <div class="hero">
   <div class="eyebrow"><b></b>FREE FIRE <span></span> BATTLE ROYALE</div>
-  <h1 id="heroTitle">Kalkulator <em>Poin</em></h1>
+  <h1 id="heroTitle">HAGE <em>POIN</em></h1>
   <p id="heroDesc">Hitung kill dan placement dari screenshot atau input manual.</p>
  </div>
  <div id="storageAlert" class="callout danger" role="alert" hidden></div>
@@ -61,7 +61,7 @@
  </div>
  <div id="live" class="page" hidden>
   <section class="panel shareCard">
-   <div class="heading"><h2><i class="tile" data-icon="radio"></i>Tautan penonton</h2><span id="liveStatus" class="air">Privat</span></div>
+   <div class="heading"><h2><i class="tile" data-icon="radio"></i>Link publik Live Poin</h2><span id="liveStatus" class="air">Privat</span></div>
    <p id="shareHint" class="muted"></p>
    <div id="shareButtons" class="liveActions"></div>
    <div id="shareError" class="error" role="alert" hidden></div>
@@ -128,7 +128,7 @@
  </div>
  <div id="klasemen" class="page" hidden>
   <section class="panel">
-   <div class="heading"><h2><i class="tile" data-icon="trophy"></i>Klasemen Tim</h2><div class="tools"><select id="filterBoard" aria-label="Filter klasemen"></select><button class="outline" id="copyBoard">Salin Hasil</button><button class="outline" id="export"><i data-icon="download"></i>Unduh CSV</button></div></div>
+   <div class="heading"><h2><i class="tile" data-icon="trophy"></i>Klasemen Tim</h2><div class="tools"><select id="filterBoard" aria-label="Filter klasemen"></select><a class="outline shareShortcut" href="#live">Bagikan live</a><button class="outline" id="copyBoard">Salin Hasil</button><button class="outline" id="export"><i data-icon="download"></i>Unduh CSV</button></div></div>
    <div id="rushSummary" class="rushInfo" hidden></div>
    <div id="continueBoard" class="continueBar" hidden></div>
    <div class="callout" id="incomplete" hidden></div><div id="board"></div>

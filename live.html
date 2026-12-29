@@ -9,11 +9,11 @@
  <title>Live Poin | HagePoin</title>
  <link rel="icon" href="mark.svg">
  <link rel="stylesheet" href="style.css">
- <link rel="stylesheet" href="live.css">
- <script type="module" src="watch.mjs"></script>
+ <link rel="stylesheet" href="live.css?v=hp7">
+ <script type="module" src="watch.mjs?v=hp7"></script>
 </head>
 <body class="spectator">
-<header><div class="wrap topViewer"><a class="brand" href="./"><img alt="" src="mark.svg">HagePoin</a><span class="air" id="watchStatus">Menghubungkan</span></div></header>
+<header><div class="wrap topViewer"><a class="brand" href="https://hanzsimulator.github.io/HagePoin/"><img alt="" src="mark.svg">HagePoin</a><span class="air" id="watchStatus">Menghubungkan</span></div></header>
 <main class="wrap">
  <div class="hero">
   <div class="eyebrow"><b></b>FREE FIRE <span></span> LIVE POIN</div>
@@ -21,12 +21,18 @@
   <p id="watchMatch">Menunggu hasil dari operator.</p>
  </div>
  <section class="panel">
-  <div class="heading"><h2>Klasemen Tim</h2><button class="outline" id="reloadBoard">Perbarui</button></div>
+  <div class="heading"><h2 id="scoresTitle">Klasemen Tim</h2><button class="outline" id="reloadBoard">Perbarui</button></div>
   <div id="viewerRush" class="rushInfo" hidden></div>
   <div id="viewerError" class="error" role="alert" hidden></div>
   <div id="viewerScores"></div>
+  <div class="liveActions" id="watchShare" hidden>
+   <button class="primary" id="copyURL">Salin link</button>
+   <a class="outline waLink" id="watchWA" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+   <input aria-label="Link penonton" id="manualCopy" readonly hidden>
+  </div>
   <p class="muted" id="viewerTime" aria-live="polite">Pembaruan otomatis setiap 5 detik.</p>
  </section>
+ <a class="allPublic" id="allPublic" href="https://hanzsimulator.github.io/HagePoin/live.html">← Turnamen publik</a>
 </main>
 <footer class="wrap"><span>Created by <strong>Hanggar</strong></span></footer>
 </body></html>
